@@ -1,7 +1,10 @@
 import { motion } from "motion/react";
 import { Smartphone } from "lucide-react";
+import { useLanguage } from "../LanguageContext";
 
 export default function Impact() {
+  const { t } = useLanguage();
+
   return (
     <section id="impact" className="py-32 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 text-center">
@@ -12,12 +15,12 @@ export default function Impact() {
           transition={{ duration: 0.8 }}
         >
           <h2 className="font-display font-bold text-6xl md:text-8xl tracking-tight leading-[1.05] text-slate-900 mb-8">
-            Ready to transform <br />
-            how you <span className="tufix-text-gradient">hire?</span>
+            {t.impact.title.split('{highlight}')[0]}
+            <span className="tufix-text-gradient">{t.impact.highlight}</span>
           </h2>
           
           <p className="text-xl text-slate-500 max-w-2xl mx-auto mb-12 leading-relaxed">
-            Download the TUFIX app today and join a community where quality of work is the only currency that matters.
+            {t.impact.subtitle}
           </p>
 
           <div className="flex flex-wrap justify-center gap-6">

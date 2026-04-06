@@ -1,7 +1,10 @@
 import { motion } from "motion/react";
 import { Search, Zap, Layout, Clock } from "lucide-react";
+import { useLanguage } from "../LanguageContext";
 
 export default function Experience() {
+  const { t } = useLanguage();
+
   return (
     <section id="how-it-works" className="py-32 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4">
@@ -14,16 +17,16 @@ export default function Experience() {
           >
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-tufix-orange text-[10px] font-bold tracking-widest mb-8">
               <Search className="w-3.5 h-3.5" />
-              INTELLIGENT SEARCH
+              {t.experience.tag}
             </div>
             
             <h2 className="font-display font-bold text-5xl md:text-7xl tracking-tight leading-[1.1] text-slate-900 mb-8">
-              Find exactly who you <br />
-              need, <span className="tufix-text-gradient">instantly.</span>
+              {t.experience.title.split('{highlight}')[0]}
+              <span className="tufix-text-gradient">{t.experience.highlight}</span>
             </h2>
             
             <p className="text-xl text-slate-500 mb-12 leading-relaxed max-w-xl">
-              Our AI-powered search doesn't just look for keywords; it understands your project needs and matches you with the best available pros in your area.
+              {t.experience.subtitle}
             </p>
 
             <div className="space-y-8">
@@ -32,8 +35,8 @@ export default function Experience() {
                   <Zap className="w-6 h-6 text-tufix-orange" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">Smart Filters</h3>
-                  <p className="text-slate-500 leading-relaxed">Sort by rating, proximity, price, or specific certifications.</p>
+                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">{t.experience.smartFilters}</h3>
+                  <p className="text-slate-500 leading-relaxed">{t.experience.smartFiltersDesc}</p>
                 </div>
               </div>
 
@@ -42,8 +45,8 @@ export default function Experience() {
                   <Layout className="w-6 h-6 text-tufix-yellow" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">Portfolio Access</h3>
-                  <p className="text-slate-500 leading-relaxed">View high-res photos of previous work before you even say hello.</p>
+                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">{t.experience.portfolioAccess}</h3>
+                  <p className="text-slate-500 leading-relaxed">{t.experience.portfolioAccessDesc}</p>
                 </div>
               </div>
 
@@ -52,8 +55,8 @@ export default function Experience() {
                   <Clock className="w-6 h-6 text-tufix-pink" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">Live Availability</h3>
-                  <p className="text-slate-500 leading-relaxed">See who's ready to work right now vs. who's booking for next week.</p>
+                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">{t.experience.liveAvailability}</h3>
+                  <p className="text-slate-500 leading-relaxed">{t.experience.liveAvailabilityDesc}</p>
                 </div>
               </div>
             </div>
@@ -76,7 +79,7 @@ export default function Experience() {
                 <div className="w-8 h-8 rounded-full bg-tufix-orange/10 flex items-center justify-center">
                   <Search className="w-4 h-4 text-tufix-orange" />
                 </div>
-                <div className="text-[10px] font-bold text-slate-900">AI Matching...</div>
+                <div className="text-[10px] font-bold text-slate-900">{t.experience.aiMatching}</div>
               </div>
             </motion.div>
 
@@ -89,7 +92,7 @@ export default function Experience() {
                 <div className="w-8 h-8 rounded-full bg-tufix-yellow/10 flex items-center justify-center">
                   <Layout className="w-4 h-4 text-tufix-yellow" />
                 </div>
-                <div className="text-[10px] font-bold text-slate-900">Portfolios Loaded</div>
+                <div className="text-[10px] font-bold text-slate-900">{t.experience.portfoliosLoaded}</div>
               </div>
             </motion.div>
 
@@ -101,7 +104,7 @@ export default function Experience() {
                 <div className="relative mb-6">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-500" />
                   <div className="w-full bg-slate-800/50 border border-white/5 rounded-lg py-2 pl-10 pr-3 text-[10px] text-slate-400">
-                    I need a master plumber...
+                    {t.experience.searchPlaceholder}
                   </div>
                 </div>
 

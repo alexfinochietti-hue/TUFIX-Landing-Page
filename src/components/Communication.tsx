@@ -1,7 +1,10 @@
 import { motion } from "motion/react";
 import { MessageSquare, Image, Phone, Mic } from "lucide-react";
+import { useLanguage } from "../LanguageContext";
 
 export default function Communication() {
+  const { t } = useLanguage();
+
   return (
     <section className="py-32 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4">
@@ -14,17 +17,17 @@ export default function Communication() {
           >
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-tufix-purple text-[10px] font-bold tracking-widest mb-8">
               <MessageSquare className="w-3.5 h-3.5" />
-              CRYSTAL CLEAR CHAT
+              {t.communication.tag}
             </div>
             
             <h2 className="font-display font-bold text-5xl md:text-7xl tracking-tight leading-[1.1] text-slate-900 mb-8">
-              Stay connected <br />
-              every <span className="tufix-text-gradient">step of the</span> <br />
-              way.
+              {t.communication.title.split('{highlight}')[0]}
+              <span className="tufix-text-gradient">{t.communication.highlight}</span>
+              {t.communication.title.split('{highlight}')[1]}
             </h2>
             
             <p className="text-xl text-slate-500 mb-12 leading-relaxed max-w-xl">
-              No more missed calls or fragmented emails. Everything from initial quotes to final approvals happens in one secure, unified chat.
+              {t.communication.subtitle}
             </p>
 
             <div className="space-y-8">
@@ -33,8 +36,8 @@ export default function Communication() {
                   <Image className="w-6 h-6 text-tufix-purple" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">Photo Updates</h3>
-                  <p className="text-slate-500 leading-relaxed">Pros can send live progress photos directly through the chat.</p>
+                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">{t.communication.photoUpdates}</h3>
+                  <p className="text-slate-500 leading-relaxed">{t.communication.photoUpdatesDesc}</p>
                 </div>
               </div>
 
@@ -43,8 +46,8 @@ export default function Communication() {
                   <Phone className="w-6 h-6 text-tufix-pink" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">In-App Calling</h3>
-                  <p className="text-slate-500 leading-relaxed">Secure VoIP calls without revealing your personal phone number.</p>
+                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">{t.communication.inAppCalling}</h3>
+                  <p className="text-slate-500 leading-relaxed">{t.communication.inAppCallingDesc}</p>
                 </div>
               </div>
 
@@ -53,8 +56,8 @@ export default function Communication() {
                   <Mic className="w-6 h-6 text-tufix-orange" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">Voice Notes</h3>
-                  <p className="text-slate-500 leading-relaxed">Quickly explain complex tasks when you're on the move.</p>
+                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">{t.communication.voiceNotes}</h3>
+                  <p className="text-slate-500 leading-relaxed">{t.communication.voiceNotesDesc}</p>
                 </div>
               </div>
             </div>
@@ -77,7 +80,7 @@ export default function Communication() {
                 <div className="w-8 h-8 rounded-full bg-tufix-purple/10 flex items-center justify-center">
                   <Image className="w-4 h-4 text-tufix-purple" />
                 </div>
-                <div className="text-[10px] font-bold text-slate-900">Photo Sent</div>
+                <div className="text-[10px] font-bold text-slate-900">{t.communication.photoSent}</div>
               </div>
             </motion.div>
 
@@ -90,7 +93,7 @@ export default function Communication() {
                 <div className="w-8 h-8 rounded-full bg-tufix-pink/10 flex items-center justify-center">
                   <Mic className="w-4 h-4 text-tufix-pink" />
                 </div>
-                <div className="text-[10px] font-bold text-slate-900">Voice Note</div>
+                <div className="text-[10px] font-bold text-slate-900">{t.communication.voiceNote}</div>
               </div>
             </motion.div>
 
@@ -102,7 +105,7 @@ export default function Communication() {
                   <div className="text-white text-[10px] font-bold">John - Master Tech</div>
                   <div className="flex items-center gap-1">
                     <div className="w-1 h-1 rounded-full bg-green-500" />
-                    <span className="text-[8px] text-green-500 font-bold uppercase">Active Now</span>
+                    <span className="text-[8px] text-green-500 font-bold uppercase">{t.communication.activeNow}</span>
                   </div>
                 </div>
               </div>
@@ -110,7 +113,7 @@ export default function Communication() {
               <div className="flex-1 p-3 space-y-3 overflow-hidden">
                 <div className="bg-slate-800/50 rounded-xl p-3 max-w-[85%]">
                   <p className="text-slate-300 text-[9px] leading-relaxed">
-                    I've just finished the wiring update. Sending the photo now...
+                    {t.communication.chatMessage1}
                   </p>
                 </div>
                 
@@ -120,14 +123,14 @@ export default function Communication() {
 
                 <div className="bg-tufix-pink rounded-xl p-3 max-w-[85%] ml-auto">
                   <p className="text-white text-[9px] font-medium">
-                    Looks perfect! Proceed with the testing.
+                    {t.communication.chatMessage2}
                   </p>
                 </div>
               </div>
 
               <div className="p-3 border-t border-white/5 flex items-center gap-2">
                 <div className="flex-1 bg-slate-800/50 rounded-lg py-1.5 px-3 text-[8px] text-slate-500">
-                  Type a message...
+                  {t.communication.chatPlaceholder}
                 </div>
                 <div className="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center">
                   <Mic className="w-3 h-3 text-slate-600" />

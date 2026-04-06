@@ -1,7 +1,10 @@
 import { motion } from "motion/react";
 import { UserCheck, Shield, Award, CheckCircle2 } from "lucide-react";
+import { useLanguage } from "../LanguageContext";
 
 export default function Features() {
+  const { t } = useLanguage();
+
   return (
     <section id="services" className="py-32 bg-slate-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4">
@@ -23,7 +26,7 @@ export default function Features() {
                 <div className="w-8 h-8 rounded-full bg-tufix-pink/10 flex items-center justify-center">
                   <Shield className="w-4 h-4 text-tufix-pink" />
                 </div>
-                <div className="text-[10px] font-bold text-slate-900">Background Checked</div>
+                <div className="text-[10px] font-bold text-slate-900">{t.features.backgroundChecked}</div>
               </div>
             </motion.div>
 
@@ -36,7 +39,7 @@ export default function Features() {
                 <div className="w-8 h-8 rounded-full bg-green-500/10 flex items-center justify-center">
                   <CheckCircle2 className="w-4 h-4 text-green-500" />
                 </div>
-                <div className="text-[10px] font-bold text-slate-900">Identity Verified</div>
+                <div className="text-[10px] font-bold text-slate-900">{t.features.identityVerified}</div>
               </div>
             </motion.div>
 
@@ -47,16 +50,11 @@ export default function Features() {
                 <UserCheck className="w-8 h-8 text-tufix-pink" />
               </div>
               
-              <h3 className="text-white font-display font-bold text-lg mb-1 text-center">Verification Passed</h3>
-              <p className="text-slate-500 text-[8px] mb-8 text-center uppercase tracking-widest">Background Check & ID Verified</p>
+              <h3 className="text-white font-display font-bold text-lg mb-1 text-center">{t.features.verificationPassed}</h3>
+              <p className="text-slate-500 text-[8px] mb-8 text-center uppercase tracking-widest">{t.features.verificationSubtitle}</p>
 
               <div className="w-full space-y-3">
-                {[
-                  "Identity Verified",
-                  "Criminal Record Clear",
-                  "Skill Certifications",
-                  "Business License"
-                ].map((item, i) => (
+                {t.features.items.map((item, i) => (
                   <div key={i} className="bg-slate-800/30 border border-white/5 rounded-xl p-3 flex items-center justify-between">
                     <span className="text-slate-300 text-[10px]">{item}</span>
                     <CheckCircle2 className="w-3 h-3 text-green-500" />
@@ -78,16 +76,17 @@ export default function Features() {
           >
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-200 border border-slate-300 text-tufix-pink text-[10px] font-bold tracking-widest mb-8">
               <UserCheck className="w-3.5 h-3.5" />
-              VETTED EXCELLENCE
+              {t.features.tag}
             </div>
             
             <h2 className="font-display font-bold text-5xl md:text-7xl tracking-tight leading-[1.1] text-slate-900 mb-8">
-              Not just anyone can <br />
-              be a <span className="tufix-text-gradient">TUFIX Pro.</span>
+              {t.features.title.split('{highlight}')[0]}
+              <span className="tufix-text-gradient">{t.features.highlight}</span>
+              {t.features.title.split('{highlight}')[1]}
             </h2>
             
             <p className="text-xl text-slate-500 mb-12 leading-relaxed max-w-xl">
-              We maintain the highest standards in the industry. Every professional goes through a rigorous multi-step verification process before they ever see your project.
+              {t.features.subtitle}
             </p>
 
             <div className="space-y-8">

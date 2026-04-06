@@ -1,7 +1,10 @@
 import { motion } from "motion/react";
-import { ShieldCheck, CreditCard, UserCheck, Scale, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, CreditCard, UserCheck, Scale } from "lucide-react";
+import { useLanguage } from "../LanguageContext";
 
 export default function Security() {
+  const { t } = useLanguage();
+
   return (
     <section id="security" className="py-32 bg-slate-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4">
@@ -23,7 +26,7 @@ export default function Security() {
                 <div className="w-8 h-8 rounded-full bg-green-500/10 flex items-center justify-center">
                   <ShieldCheck className="w-4 h-4 text-green-500" />
                 </div>
-                <div className="text-[10px] font-bold text-slate-900">Verified Pro</div>
+                <div className="text-[10px] font-bold text-slate-900">{t.security.verifiedPro}</div>
               </div>
             </motion.div>
 
@@ -36,7 +39,7 @@ export default function Security() {
                 <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center">
                   <CreditCard className="w-4 h-4 text-blue-500" />
                 </div>
-                <div className="text-[10px] font-bold text-slate-900">Secure Payout</div>
+                <div className="text-[10px] font-bold text-slate-900">{t.security.securePayout}</div>
               </div>
             </motion.div>
 
@@ -46,15 +49,15 @@ export default function Security() {
                 <CreditCard className="w-8 h-8 text-green-500" />
               </div>
               
-              <h3 className="text-white font-display font-bold text-lg mb-8 text-center">Payment Secured</h3>
+              <h3 className="text-white font-display font-bold text-lg mb-8 text-center">{t.security.paymentSecured}</h3>
 
               <div className="w-full bg-slate-800/50 border border-white/5 rounded-xl p-4 mb-6">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-green-500 text-[10px] font-bold">Escrow Protected</span>
+                  <span className="text-green-500 text-[10px] font-bold">{t.security.escrowProtected}</span>
                   <ShieldCheck className="w-3 h-3 text-green-500" />
                 </div>
                 <p className="text-slate-400 text-[8px] leading-relaxed mb-4">
-                  Funds are securely held and only released upon your confirmation of work quality.
+                  {t.security.escrowDesc}
                 </p>
                 <div className="w-full h-1 bg-slate-700 rounded-full overflow-hidden">
                   <div className="w-3/4 h-full bg-green-500" />
@@ -66,7 +69,7 @@ export default function Security() {
               </div>
 
               <button className="w-full bg-green-500 text-white py-3 rounded-xl font-bold text-[10px] shadow-xl shadow-green-500/20">
-                Release Payment
+                {t.security.releasePayment}
               </button>
             </div>
             
@@ -83,16 +86,16 @@ export default function Security() {
           >
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-200 border border-slate-300 text-green-600 text-[10px] font-bold tracking-widest mb-8">
               <ShieldCheck className="w-3.5 h-3.5" />
-              FINANCIAL TRUST
+              {t.security.tag}
             </div>
             
             <h2 className="font-display font-bold text-5xl md:text-7xl tracking-tight leading-[1.1] text-slate-900 mb-8">
-              Your money is safe <br />
-              until the job is <span className="tufix-text-gradient">done right.</span>
+              {t.security.title.split('{highlight}')[0]}
+              <span className="tufix-text-gradient">{t.security.highlight}</span>
             </h2>
             
             <p className="text-xl text-slate-500 mb-12 leading-relaxed max-w-xl">
-              The TUFIX mobile experience is built around the "Secure Loop." We hold payments in a professional escrow account, giving you 100% control over the payout.
+              {t.security.subtitle}
             </p>
 
             <div className="space-y-8">
@@ -101,8 +104,8 @@ export default function Security() {
                   <ShieldCheck className="w-6 h-6 text-tufix-pink" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">Escrow Core</h3>
-                  <p className="text-slate-500 leading-relaxed">Payments held securely until you click 'Confirm & Release'.</p>
+                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">{t.security.escrowCore}</h3>
+                  <p className="text-slate-500 leading-relaxed">{t.security.escrowCoreDesc}</p>
                 </div>
               </div>
 
@@ -111,8 +114,8 @@ export default function Security() {
                   <UserCheck className="w-6 h-6 text-tufix-purple" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">Verified IDs</h3>
-                  <p className="text-slate-500 leading-relaxed">Every worker submits a live selfie and ID for manual approval.</p>
+                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">{t.security.verifiedIds}</h3>
+                  <p className="text-slate-500 leading-relaxed">{t.security.verifiedIdsDesc}</p>
                 </div>
               </div>
 
@@ -121,8 +124,8 @@ export default function Security() {
                   <Scale className="w-6 h-6 text-tufix-orange" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">Dispute Center</h3>
-                  <p className="text-slate-500 leading-relaxed">In-app mediation if a job doesn't meet your standards.</p>
+                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">{t.security.disputeCenter}</h3>
+                  <p className="text-slate-500 leading-relaxed">{t.security.disputeCenterDesc}</p>
                 </div>
               </div>
             </div>

@@ -1,7 +1,10 @@
 import { motion } from 'motion/react';
 import { Smartphone } from 'lucide-react';
+import { useLanguage } from '../LanguageContext';
 
 export default function Hero() {
+  const { t } = useLanguage();
+
   return (
     <section className="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden bg-[#fcfcfd]">
       {/* Background Decorative Elements */}
@@ -19,17 +22,17 @@ export default function Hero() {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold tracking-widest mb-8">
             <Smartphone className="w-3.5 h-3.5 text-tufix-purple" />
-            AVAILABLE ON IOS & ANDROID
+            {t.hero.available}
           </div>
           
           <h1 className="font-display font-bold text-6xl md:text-9xl tracking-tight leading-[1.05] text-slate-900 mb-8">
-            The perfect <br />
-            <span className="tufix-text-gradient">Professional</span> <br />
-            in your pocket.
+            {t.hero.title.split('{highlight}')[0]}
+            <span className="tufix-text-gradient">{t.hero.highlight}</span>
+            {t.hero.title.split('{highlight}')[1]}
           </h1>
           
           <p className="text-xl md:text-2xl text-slate-500 max-w-2xl mx-auto mb-12 leading-relaxed">
-            TUFIX is the next-generation mobile marketplace. Browse, book, and pay verified professionals with total security.
+            {t.hero.subtitle}
           </p>
 
           <div className="flex flex-wrap justify-center gap-6">
