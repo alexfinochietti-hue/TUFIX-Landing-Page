@@ -4,7 +4,6 @@ export const translations = {
       howItWorks: "How it Works",
       services: "Services",
       security: "Security",
-      logIn: "Log In",
       downloadApp: "Download App",
     },
     hero: {
@@ -100,7 +99,6 @@ export const translations = {
       howItWorks: "Cómo Funciona",
       services: "Servicios",
       security: "Seguridad",
-      logIn: "Iniciar Sesión",
       downloadApp: "Descargar App",
     },
     hero: {
