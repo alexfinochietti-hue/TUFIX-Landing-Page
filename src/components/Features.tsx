@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { UserCheck, Shield, Award, CheckCircle2 } from "lucide-react";
+import { UserCheck, Shield, Award, CheckCircle2, XCircle } from "lucide-react";
 import { useLanguage } from "../LanguageContext";
 
 export default function Features() {
@@ -10,13 +10,16 @@ export default function Features() {
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.3 }}
+            variants={{
+              hidden: { opacity: 0, x: -50 },
+              visible: { opacity: 1, x: 0, transition: { duration: 0.8 } }
+            }}
             className="order-2 lg:order-1 relative flex items-center justify-center min-h-[600px]"
           >
-            {/* Floating UI Elements to fill space */}
+            {/* Floating UI Elements */}
             <motion.div 
               animate={{ y: [0, 15, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -55,10 +58,75 @@ export default function Features() {
 
               <div className="w-full space-y-3">
                 {t.features.items.map((item, i) => (
-                  <div key={i} className="bg-slate-800/30 border border-white/5 rounded-xl p-3 flex items-center justify-between">
+                  <motion.div 
+                    key={i} 
+                    variants={{
+                      hidden: { opacity: 0, x: -10 },
+                      visible: { 
+                        opacity: 1, 
+                        x: 0,
+                        transition: { delay: 0.5 + i * 0.8 }
+                      }
+                    }}
+                    className="bg-slate-800/30 border border-white/5 rounded-xl p-3 flex items-center justify-between relative overflow-hidden"
+                  >
                     <span className="text-slate-300 text-[10px]">{item}</span>
-                    <CheckCircle2 className="w-3 h-3 text-green-500" />
-                  </div>
+                    
+                    <div className="relative w-4 h-4">
+                      {/* Initial Red X */}
+                      <motion.div
+                        variants={{
+                          hidden: { opacity: 1, scale: 1 },
+                          visible: { 
+                            opacity: 0,
+                            scale: 0,
+                            transition: { delay: 2.0 + i * 0.8, duration: 0.2 }
+                          }
+                        }}
+                        className="absolute inset-0 flex items-center justify-center"
+                      >
+                        <XCircle className="w-4 h-4 text-red-500 stroke-[2.5px]" />
+                      </motion.div>
+
+                      {/* Success Checkmark */}
+                      <motion.div
+                        variants={{
+                          hidden: { opacity: 0, scale: 0 },
+                          visible: { 
+                            opacity: 1,
+                            scale: 1,
+                            transition: { 
+                              delay: 2.0 + i * 0.8,
+                              type: "spring",
+                              stiffness: 260,
+                              damping: 20
+                            }
+                          }
+                        }}
+                        className="absolute inset-0 flex items-center justify-center"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-green-500 stroke-[2.5px]" />
+                      </motion.div>
+                    </div>
+
+                    {/* Scanning Line */}
+                    <motion.div 
+                      variants={{
+                        hidden: { left: "-100%" },
+                        visible: { 
+                          left: "200%",
+                          transition: { 
+                            duration: 2, 
+                            delay: 0.5 + i * 0.8,
+                            ease: "linear",
+                            repeat: Infinity,
+                            repeatDelay: 2
+                          }
+                        }
+                      }}
+                      className="absolute top-0 bottom-0 w-1/2 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12"
+                    />
+                  </motion.div>
                 ))}
               </div>
             </div>
@@ -95,8 +163,8 @@ export default function Features() {
                   <Shield className="w-6 h-6 text-tufix-pink" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">Manual Review</h3>
-                  <p className="text-slate-500 leading-relaxed">Real humans review every application and skill certificate.</p>
+                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">{t.features.manualReview}</h3>
+                  <p className="text-slate-500 leading-relaxed">{t.features.manualReviewDesc}</p>
                 </div>
               </div>
 
@@ -105,8 +173,8 @@ export default function Features() {
                   <Award className="w-6 h-6 text-tufix-purple" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">Continuous Monitoring</h3>
-                  <p className="text-slate-500 leading-relaxed">Background checks are updated annually for every worker.</p>
+                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">{t.features.continuousMonitoring}</h3>
+                  <p className="text-slate-500 leading-relaxed">{t.features.continuousMonitoringDesc}</p>
                 </div>
               </div>
 
@@ -115,8 +183,8 @@ export default function Features() {
                   <CheckCircle2 className="w-6 h-6 text-tufix-orange" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">Community Vetted</h3>
-                  <p className="text-slate-500 leading-relaxed">One-strike policy for quality issues ensures only the best remain.</p>
+                  <h3 className="font-display font-bold text-xl text-slate-900 mb-2">{t.features.communityVetted}</h3>
+                  <p className="text-slate-500 leading-relaxed">{t.features.communityVettedDesc}</p>
                 </div>
               </div>
             </div>

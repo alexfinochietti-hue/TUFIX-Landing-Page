@@ -26,6 +26,14 @@ export const translations = {
       aiMatching: "AI Matching...",
       portfoliosLoaded: "Portfolios Loaded",
       searchPlaceholder: "I need a master plumber...",
+      professionals: [
+        { name: "Marcus Rivera", role: "Master Plumber", desc: "15+ years experience in residential plumbing.", rating: 5 },
+        { name: "Elena Gomez", role: "Electrical Engineer", desc: "Specialist in smart home installations.", rating: 5 },
+        { name: "David Chen", role: "HVAC Specialist", desc: "Certified expert in climate control systems.", rating: 4 },
+        { name: "Sarah Johnson", role: "Interior Designer", desc: "Award-winning modern space designer.", rating: 5 },
+        { name: "Robert Wilson", role: "General Contractor", desc: "Full-scale renovation and building expert.", rating: 5 },
+        { name: "Ana Martinez", role: "Landscape Architect", desc: "Sustainable garden and outdoor designer.", rating: 5 }
+      ]
     },
     features: {
       tag: "VETTED EXCELLENCE",
@@ -36,6 +44,12 @@ export const translations = {
       identityVerified: "Identity Verified",
       verificationPassed: "Verification Passed",
       verificationSubtitle: "Background Check & ID Verified",
+      manualReview: "Manual Review",
+      manualReviewDesc: "Real humans review every application and skill certificate.",
+      continuousMonitoring: "Continuous Monitoring",
+      continuousMonitoringDesc: "Background checks are updated annually for every worker.",
+      communityVetted: "Community Vetted",
+      communityVettedDesc: "One-strike policy for quality issues ensures only the best remain.",
       items: [
         "Identity Verified",
         "Criminal Record Clear",
@@ -57,9 +71,13 @@ export const translations = {
       photoSent: "Photo Sent",
       voiceNote: "Voice Note",
       activeNow: "Active Now",
+      masterTech: "Master Tech",
       chatPlaceholder: "Type a message...",
       chatMessage1: "I've just finished the wiring update. Sending the photo now...",
       chatMessage2: "Looks perfect! Proceed with the testing.",
+      chatMessage3: "Testing complete. Everything is running at 100% efficiency.",
+      chatMessage4: "Great work Marcus! I'll release the payment now.",
+      chatMessage5: "Thank you! It was a pleasure helping you today.",
     },
     security: {
       tag: "FINANCIAL TRUST",
@@ -78,6 +96,8 @@ export const translations = {
       escrowProtected: "Escrow Protected",
       escrowDesc: "Funds are securely held and only released upon your confirmation of work quality.",
       releasePayment: "Release Payment",
+      paymentReleased: "Payment Released",
+      paymentSuccessDesc: "Funds have been successfully transferred to the professional.",
     },
     impact: {
       title: "Ready to transform how you {highlight}",
@@ -121,6 +141,14 @@ export const translations = {
       aiMatching: "Buscando coincidencias...",
       portfoliosLoaded: "Portafolios Cargados",
       searchPlaceholder: "Necesito un plomero maestro...",
+      professionals: [
+        { name: "Marcus Rivera", role: "Plomero Maestro", desc: "Más de 15 años de experiencia en plomería residencial.", rating: 5 },
+        { name: "Elena Gomez", role: "Ingeniera Eléctrica", desc: "Especialista en instalaciones de casas inteligentes.", rating: 5 },
+        { name: "David Chen", role: "Especialista en HVAC", desc: "Experto certificado en sistemas de climatización.", rating: 4 },
+        { name: "Sarah Johnson", role: "Diseñadora de Interiores", desc: "Diseñadora de espacios modernos galardonada.", rating: 5 },
+        { name: "Robert Wilson", role: "Contratista General", desc: "Experto en renovaciones y construcción a gran escala.", rating: 5 },
+        { name: "Ana Martinez", role: "Arquitecta Paisajista", desc: "Diseñadora de jardines y exteriores sostenibles.", rating: 5 }
+      ]
     },
     features: {
       tag: "EXCELENCIA VERIFICADA",
@@ -131,6 +159,12 @@ export const translations = {
       identityVerified: "Identidad Verificada",
       verificationPassed: "Verificación Aprobada",
       verificationSubtitle: "Antecedentes e Identidad Verificados",
+      manualReview: "Revisión Manual",
+      manualReviewDesc: "Humanos reales revisan cada solicitud y certificado de habilidades.",
+      continuousMonitoring: "Monitoreo Continuo",
+      continuousMonitoringDesc: "Los antecedentes se actualizan anualmente para cada trabajador.",
+      communityVetted: "Verificado por la Comunidad",
+      communityVettedDesc: "La política de un solo error por problemas de calidad garantiza que solo los mejores permanezcan.",
       items: [
         "Identidad Verificada",
         "Antecedentes Penales Limpios",
@@ -152,9 +186,13 @@ export const translations = {
       photoSent: "Foto Enviada",
       voiceNote: "Nota de Voz",
       activeNow: "Activo Ahora",
+      masterTech: "Técnico Maestro",
       chatPlaceholder: "Escribe un mensaje...",
       chatMessage1: "Acabo de terminar la actualización del cableado. Enviando la foto ahora...",
       chatMessage2: "¡Se ve perfecto! Procede con las pruebas.",
+      chatMessage3: "Pruebas completadas. Todo funciona al 100% de eficiencia.",
+      chatMessage4: "¡Gran trabajo Marcus! Liberaré el pago ahora.",
+      chatMessage5: "¡Gracias! Fue un placer ayudarte hoy.",
     },
     security: {
       tag: "CONFIANZA FINANCIERA",
@@ -173,6 +211,8 @@ export const translations = {
       escrowProtected: "Protegido por Depósito",
       escrowDesc: "Los fondos se retienen de forma segura y solo se liberan tras tu confirmación de la calidad del trabajo.",
       releasePayment: "Liberar Pago",
+      paymentReleased: "Pago Liberado",
+      paymentSuccessDesc: "Los fondos han sido transferidos exitosamente al profesional.",
     },
     impact: {
       title: "¿Listo para transformar cómo {highlight}",

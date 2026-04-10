@@ -63,10 +63,13 @@ export default function Experience() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.3 }}
+            variants={{
+              hidden: { opacity: 0, x: 50 },
+              visible: { opacity: 1, x: 0, transition: { duration: 0.8 } }
+            }}
             className="relative flex items-center justify-center min-h-[600px]"
           >
             {/* Floating UI Elements to fill space */}
@@ -100,7 +103,11 @@ export default function Experience() {
             <div className="relative w-[260px] h-[520px] bg-slate-900 rounded-[2.5rem] border-[6px] border-slate-800 shadow-2xl overflow-hidden mockup-shadow z-10">
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-slate-800 rounded-b-2xl z-20" />
               
-              <div className="p-5 pt-10">
+              <motion.div 
+                animate={{ y: [0, -100, -100, 0] }}
+                transition={{ duration: 8, repeat: Infinity, times: [0, 0.4, 0.6, 1], ease: "easeInOut" }}
+                className="p-5 pt-10"
+              >
                 <div className="relative mb-6">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-500" />
                   <div className="w-full bg-slate-800/50 border border-white/5 rounded-lg py-2 pl-10 pr-3 text-[10px] text-slate-400">
@@ -109,22 +116,66 @@ export default function Experience() {
                 </div>
 
                 <div className="space-y-3">
-                  {[1, 2, 3].map((i) => (
-                    <div key={i} className="bg-slate-800/30 border border-white/5 rounded-xl p-3 flex gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-slate-700/50 shrink-0" />
-                      <div className="flex-1 space-y-1.5">
-                        <div className="h-2 w-3/4 bg-slate-700/50 rounded-full" />
-                        <div className="h-1.5 w-1/2 bg-slate-700/30 rounded-full" />
-                        <div className="flex gap-0.5">
-                          {[1, 2, 3, 4, 5].map((s) => (
-                            <div key={s} className="w-1.5 h-1.5 bg-tufix-orange rounded-full" />
-                          ))}
+                  {t.experience.professionals.map((prof, i) => (
+                    <motion.div 
+                      key={i} 
+                      whileHover={{ scale: 0.98 }}
+                      className="bg-slate-800/30 border border-white/5 rounded-xl p-3 flex gap-3 relative overflow-hidden"
+                    >
+                      <img 
+                        src={`https://i.pravatar.cc/150?u=tufix-pro-${i}`}
+                        className="w-10 h-10 rounded-lg object-cover shrink-0 transition-all border border-white/10"
+                        alt={prof.name}
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between mb-0.5">
+                          <h4 className="text-white text-[10px] font-bold truncate">{prof.name}</h4>
+                          <div className="flex gap-0.5">
+                            {Array.from({ length: 5 }).map((_, s) => (
+                              <div 
+                                key={s} 
+                                className={`w-1 h-1 rounded-full ${s < prof.rating ? 'bg-tufix-orange' : 'bg-slate-700'}`} 
+                              />
+                            ))}
+                          </div>
                         </div>
+                        <p className="text-tufix-orange text-[8px] font-bold mb-1 uppercase tracking-wider">{prof.role}</p>
+                        <p className="text-slate-400 text-[7px] leading-tight line-clamp-2">{prof.desc}</p>
                       </div>
-                    </div>
+                      {i === 1 && (
+                        <motion.div 
+                          animate={{ opacity: [0, 1, 1, 0] }}
+                          transition={{ duration: 8, repeat: Infinity, times: [0.35, 0.4, 0.5, 0.55] }}
+                          className="absolute inset-0 bg-white/5"
+                        />
+                      )}
+                    </motion.div>
                   ))}
                 </div>
-              </div>
+              </motion.div>
+
+              {/* Finger Animation */}
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, x: 180, y: 400 },
+                  visible: { 
+                    x: [180, 130, 130, 180],
+                    y: [400, 220, 220, 400],
+                    scale: [1, 0.9, 0.9, 1],
+                    opacity: [0, 1, 1, 0],
+                    transition: { 
+                      duration: 8, 
+                      repeat: Infinity, 
+                      times: [0, 0.35, 0.5, 0.6],
+                      ease: "easeInOut"
+                    }
+                  }
+                }}
+                className="absolute w-10 h-10 bg-white/20 border border-white/40 rounded-full blur-[2px] z-30 pointer-events-none flex items-center justify-center"
+              >
+                <div className="w-6 h-6 bg-white/30 rounded-full" />
+              </motion.div>
             </div>
             
             {/* Decorative Background for Mockup */}

@@ -24,7 +24,7 @@ export default function Impact() {
           </p>
 
           <div className="flex flex-wrap justify-center gap-6">
-            <a href="#" className="transition-transform hover:scale-105">
+            <a href="https://github.com/pampaalex123-art/TUFIX/archive/refs/heads/main.zip" className="transition-transform hover:scale-105">
               <img 
                 src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" 
                 className="h-16 w-auto" 
@@ -32,7 +32,7 @@ export default function Impact() {
                 referrerPolicy="no-referrer" 
               />
             </a>
-            <a href="#" className="transition-transform hover:scale-105">
+            <a href="https://github.com/pampaalex123-art/TUFIX/archive/refs/heads/main.zip" className="transition-transform hover:scale-105">
               <img 
                 src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" 
                 className="h-16 w-auto" 
