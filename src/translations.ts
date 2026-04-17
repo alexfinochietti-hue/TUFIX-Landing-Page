@@ -37,9 +37,9 @@ export const translations = {
     },
     features: {
       tag: "VETTED EXCELLENCE",
-      title: "We only hire the {highlight} of pros.",
+      title: "We give people the {highlight} they need with background checks.",
       subtitle: "Every professional on TUFIX undergoes a rigorous 5-step verification process. We verify identities, backgrounds, and professional certifications manually.",
-      highlight: "top 1%",
+      highlight: "peace of mind",
       backgroundChecked: "Background Checked",
       identityVerified: "Identity Verified",
       verificationPassed: "Verification Passed",
@@ -152,9 +152,9 @@ export const translations = {
     },
     features: {
       tag: "EXCELENCIA VERIFICADA",
-      title: "Solo contratamos al {highlight} de los profesionales.",
+      title: "Damos a la gente la {highlight} que necesita con verificaciones de antecedentes.",
       subtitle: "Cada profesional en TUFIX pasa por un riguroso proceso de verificación de 5 pasos. Verificamos identidades, antecedentes y certificaciones profesionales manualmente.",
-      highlight: "top 1%",
+      highlight: "tranquilidad",
       backgroundChecked: "Antecedentes Verificados",
       identityVerified: "Identidad Verificada",
       verificationPassed: "Verificación Aprobada",
